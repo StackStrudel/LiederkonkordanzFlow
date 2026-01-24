@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    CLAUDE-FLOW TOKEN SAVER QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE STARTING WORK
+────────────────────
+  npx @claude-flow/cli@latest hooks route --task "YOUR TASK DESCRIPTION"
+
+  This tells you:
+  • Which agent type to use
+  • Task complexity (LOW/MED/HIGH)
+  • Estimated success probability
+
+MODEL SELECTION (CRITICAL FOR SAVINGS)
+──────────────────────────────────────
+  LOW complexity  → Use model="haiku"    (75% cheaper)
+  MED complexity  → Use model="sonnet"   (standard)
+  HIGH complexity → Use model="opus"     (only when needed)
+
+  Example in Claude Code:
+  Task({ prompt: "...", subagent_type: "coder", model: "haiku" })
+
+SAVE YOUR PROGRESS (Before tokens run out!)
+───────────────────────────────────────────
+  bash .claude-flow/scripts/save-checkpoint.sh "my-checkpoint-name"
+
+  Or manually:
+  npx @claude-flow/cli@latest session save --name "checkpoint"
+  npx @claude-flow/cli@latest memory store --key "current-task" --value "WHAT I WAS DOING" --namespace tasks
+
+RESUME AFTER RUNNING OUT OF TOKENS
+──────────────────────────────────
+  bash .claude-flow/scripts/resume.sh
+
+  Or manually:
+  1. npx @claude-flow/cli@latest session restore --latest
+  2. npx @claude-flow/cli@latest memory search --query "current task" --namespace tasks
+
+SWARM ANTI-DRIFT (Use smaller teams)
+────────────────────────────────────
+  npx @claude-flow/cli@latest swarm init --topology hierarchical --max-agents 4
+
+  • max-agents 4 = 50%+ token savings vs 8+ agents
+  • hierarchical topology prevents agent drift
+  • specialized strategy keeps agents focused
+
+STORE LEARNINGS (Avoid re-computation)
+──────────────────────────────────────
+  # Store a solution you found
+  npx @claude-flow/cli@latest memory store --key "fix-auth-bug" --value "SOLUTION" --namespace patterns
+
+  # Search for past solutions
+  npx @claude-flow/cli@latest memory search --query "authentication" --namespace patterns
+
+KEY FILES
+─────────
+  .claude-flow/config/token-saver.json    - Token optimization config
+  .claude-flow/config/resume-workflow.json - Auto-resume workflow
+  .claude-flow/scripts/resume.sh          - Quick resume script
+  .claude-flow/scripts/save-checkpoint.sh - Save progress script
+
+COST COMPARISON
+───────────────
+  Agent Booster (Tier 1): $0        - Simple transforms
+  Haiku (Tier 2):         $0.0002   - Bug fixes, simple tasks
+  Sonnet (Tier 3):        $0.003    - Features, refactoring
+  Opus (Tier 4):          $0.015    - Architecture, security
+
+  Using Haiku instead of Opus = 75x cheaper!
+
+═══════════════════════════════════════════════════════════════════════════════

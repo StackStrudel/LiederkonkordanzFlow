@@ -1,0 +1,28 @@
+{
+  "name": "auto-resume",
+  "description": "Automatically resume work after token exhaustion",
+  "triggers": ["session-start", "manual"],
+  "steps": [
+    {
+      "id": "restore-session",
+      "action": "session restore --latest",
+      "description": "Restore last session state"
+    },
+    {
+      "id": "load-context",
+      "action": "memory search --query 'current task' --namespace tasks --limit 5",
+      "description": "Load recent task context"
+    },
+    {
+      "id": "load-patterns",
+      "action": "memory search --query 'learned patterns' --namespace patterns --limit 10",
+      "description": "Load learned optimization patterns"
+    },
+    {
+      "id": "check-progress",
+      "action": "hooks progress --detailed",
+      "description": "Check implementation progress"
+    }
+  ],
+  "onComplete": "Display summary and continue from last checkpoint"
+}

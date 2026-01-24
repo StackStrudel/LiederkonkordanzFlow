@@ -1,0 +1,72 @@
+{
+  "version": "3.0.0",
+  "tokenOptimization": {
+    "enabled": true,
+    "strategy": "aggressive",
+    "maxTokensPerTask": 2000,
+    "preferHaiku": true,
+    "useAgentBooster": true
+  },
+  "modelRouting": {
+    "tier1": {
+      "handler": "agent-booster",
+      "intents": ["var-to-const", "add-types", "add-error-handling", "async-await", "add-logging", "remove-console"],
+      "cost": 0,
+      "latency": "<1ms"
+    },
+    "tier2": {
+      "handler": "haiku",
+      "complexity": ["low", "medium-low"],
+      "maxComplexity": 3,
+      "cost": 0.0002,
+      "latency": "~500ms"
+    },
+    "tier3": {
+      "handler": "sonnet",
+      "complexity": ["medium", "medium-high"],
+      "maxComplexity": 7,
+      "cost": 0.003
+    },
+    "tier4": {
+      "handler": "opus",
+      "complexity": ["high", "critical"],
+      "minComplexity": 8,
+      "cost": 0.015
+    }
+  },
+  "swarm": {
+    "topology": "hierarchical",
+    "maxAgents": 4,
+    "strategy": "specialized",
+    "consensus": "raft",
+    "antiDrift": true
+  },
+  "session": {
+    "autoPersist": true,
+    "persistInterval": 300,
+    "maxCheckpoints": 5,
+    "resumeOnStart": true
+  },
+  "memory": {
+    "backend": "hybrid",
+    "hnsw": true,
+    "cacheSize": 100,
+    "ttl": 604800,
+    "autoLearn": true
+  },
+  "hooks": {
+    "preTask": {
+      "enabled": true,
+      "routeToOptimalModel": true
+    },
+    "postTask": {
+      "enabled": true,
+      "storePatterns": true,
+      "trainNeural": false
+    },
+    "sessionEnd": {
+      "autoPersist": true,
+      "exportMetrics": true
+    }
+  }
+}

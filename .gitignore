@@ -1,0 +1,36 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Claude Flow runtime state
+.claude-flow/daemon.pid
+.claude-flow/daemon-state.json
+.claude-flow/sessions/
+.claude-flow/metrics/swarm-activity.json
+.swarm/memory.db
+.swarm/state.json
+
+# Cache and temp
+*.tmp
+*.log
+.trend-cache.json
+*.cache
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local settings (keep template)
+.claude/settings.local.json
+.claude/memory.db
