@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-01-24T04:04:31.877Z",
+  "projectRoot": "/workspaces/codespaces-blank",
+  "structure": {
+    "hasPackageJson": false,
+    "hasTsConfig": false,
+    "hasClaudeConfig": true,
+    "hasClaudeFlow": true
+  },
+  "scannedAt": 1769227471877
+}
